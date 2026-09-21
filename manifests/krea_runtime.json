@@ -1,0 +1,330 @@
+{
+  "id": "krea-runtime",
+  "name": "Krea 2 Setup",
+  "description": "Krea 2 models, LoRAs, detectors, upscaler and custom nodes.",
+  "estimated_gb": 30.5,
+  "ui": {
+    "badge": "READY",
+    "accent": "blue"
+  },
+  "assets": [
+    {
+      "type": "hf_file",
+      "group": "Core model",
+      "label": "Krea 2 Turbo FP8",
+      "repo_id": "Comfy-Org/Krea-2",
+      "filename": "diffusion_models/krea2_turbo_fp8_scaled.safetensors",
+      "destination": "models/diffusion_models/krea2_turbo_fp8.safetensors",
+      "sha256": "eb4dd8c612cfd10f64f25b057e6e6bbcb5737c94a7372177e456dbf7579502f1"
+    },
+    {
+      "type": "hf_file",
+      "group": "Text encoder",
+      "label": "Qwen3-VL 4B FP8",
+      "repo_id": "Comfy-Org/Krea-2",
+      "filename": "text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+      "destination": "models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+      "sha256": "54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094"
+    },
+    {
+      "type": "hf_file",
+      "group": "VAE",
+      "label": "Qwen Image VAE",
+      "repo_id": "Comfy-Org/Krea-2",
+      "filename": "vae/qwen_image_vae.safetensors",
+      "destination": "models/vae/qwen_image_vae.safetensors",
+      "size_bytes": 253806246,
+      "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f"
+    },
+    {
+      "type": "hf_file",
+      "group": "VAE",
+      "label": "WAN 2.1 VAE",
+      "repo_id": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "filename": "split_files/vae/wan_2.1_vae.safetensors",
+      "destination": "models/vae/wan_2.1_vae.safetensors",
+      "size_bytes": 253815318,
+      "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b"
+    },
+    {
+      "type": "hf_file",
+      "group": "Checkpoint",
+      "label": "Lustify SDXL ggwp V7",
+      "repo_id": "boopyfloopy/lustifyXL_v7",
+      "filename": "lustifySDXLNSFW_ggwpV7.safetensors",
+      "destination": "models/checkpoints/lustifySDXLNSFW_ggwpV7.safetensors",
+      "sha256": "d234c60d67cedfe69433e3934a459707c2cf43b30232d3db2becd10371d2220f",
+      "revision": "main"
+    },
+    {
+      "type": "hf_file",
+      "group": "Upscaler",
+      "label": "4x NMKD Superscale",
+      "repo_id": "SDExplains/Upscaler",
+      "filename": "4x_NMKD-Superscale-SP_178000_G.pth",
+      "destination": "models/upscale_models/4x_NMKD-Superscale-SP_178000_G.pth",
+      "sha256": "1d1b0078fe71446e0469d8d4df59e96baa80d83cda600d68237d655830821bcc"
+    },
+    {
+      "type": "hf_file",
+      "group": "Detector models",
+      "label": "SAM ViT-B",
+      "repo_id": "scenario-labs/sam_vit",
+      "filename": "sam_vit_b_01ec64.pth",
+      "destination": "models/sams/sam_vit_b_01ec64.pth",
+      "sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912"
+    },
+    {
+      "type": "hf_file",
+      "group": "Detector models",
+      "label": "Face YOLOv8m",
+      "repo_id": "ashllay/YOLO_Models",
+      "filename": "bbox/face_yolov8m.pt",
+      "destination": "models/ultralytics/bbox/face_yolov8m.pt",
+      "sha256": "e3893a92c5c1907136b6cc75404094db767c1e0cfefe1b43e87dad72af2e4c9f"
+    },
+    {
+      "type": "hf_file",
+      "group": "Detector models",
+      "label": "Hand YOLOv8n",
+      "repo_id": "ashllay/YOLO_Models",
+      "filename": "bbox/hand_yolov8n.pt",
+      "destination": "models/ultralytics/bbox/hand_yolov8n.pt",
+      "sha256": "7f2af8cacc1064769f98abe309bc6eadf900e86cf5b2a27260ec8dea65443eeb"
+    },
+    {
+      "type": "hf_file",
+      "group": "Detector models",
+      "label": "Eyes detector",
+      "repo_id": "ashllay/YOLO_Models",
+      "filename": "bbox/Eyes.pt",
+      "destination": "models/ultralytics/bbox/Eyes.pt",
+      "sha256": "c59bb696818ad5dfe58c54a881ffb6895c260bd42b4c34dfc97dff2203f45621"
+    },
+    {
+      "type": "hf_file",
+      "group": "Detector models",
+      "label": "Nipple detector",
+      "repo_id": "Charliston/adetailer",
+      "filename": "nipple.pt",
+      "destination": "models/ultralytics/bbox/nipple.pt",
+      "sha256": "67e04f8d23cb3e56f94a2b892657e500184a9cceabd7cfad2adeb313c19c5b5c",
+      "revision": "main"
+    },
+    {
+      "type": "hf_file",
+      "group": "Detector models",
+      "label": "PussyV2 detector",
+      "repo_id": "Dhivimhotep/adetailer",
+      "filename": "pussyV2.pt",
+      "destination": "models/ultralytics/bbox/pussyV2.pt",
+      "sha256": "b7c38d3ecf1c743e99a0d42d64d658c203e63b39b824706c1522ebde57533a8b"
+    },
+    {
+      "type": "hf_file",
+      "group": "Detector models",
+      "label": "Cock & Ball detector",
+      "repo_id": "ashllay/YOLO_Models",
+      "filename": "segm/CockAndBallYolo8x.pt",
+      "destination": "models/ultralytics/bbox/CockAndBallYolo8x.pt",
+      "sha256": "3184e40847c4eae53e9bb17d8adc07e81e13bca5c0c4c9c6f258a872db41251c"
+    },
+    {
+      "type": "hf_file",
+      "group": "Detector models",
+      "label": "Person segmentation",
+      "repo_id": "ashllay/YOLO_Models",
+      "filename": "segm/person_yolov8m-seg.pt",
+      "destination": "models/ultralytics/segm/person_yolov8m-seg.pt",
+      "sha256": "1fd7e562f240a5debd48bf737753de6fb60c63f8664121bb522f090a885d8254"
+    },
+    {
+      "type": "hf_file",
+      "group": "Optional detector",
+      "label": "Feet detector",
+      "repo_id": "ljaee/kreafingeer",
+      "filename": "feet.pt",
+      "destination": "models/ultralytics/bbox/feet.pt",
+      "optional": true
+    },
+    {
+      "type": "hf_repo_glob",
+      "group": "Your LoRA repository",
+      "label": "Kreafingeer LoRAs",
+      "repo_id": "ljaee/kreafingeer",
+      "patterns": [
+        "*.safetensors"
+      ],
+      "destination": "models/loras",
+      "flatten": true,
+      "exclude_patterns": [
+        "video/*"
+      ]
+    },
+    {
+      "type": "hf_file",
+      "group": "LoRAs",
+      "label": "DMD2 SDXL 4-step",
+      "repo_id": "tianweiy/DMD2",
+      "filename": "dmd2_sdxl_4step_lora_fp16.safetensors",
+      "destination": "models/loras/dmd2_sdxl_4step_lora_fp16.safetensors",
+      "sha256": "b3d9173815a4b595991c3a7a0e0e63ad821080f314a0b2a3cc31ecd7fcf2cbb8"
+    },
+    {
+      "type": "hf_file",
+      "group": "LoRAs",
+      "label": "Detailed Nipples XL",
+      "repo_id": "JuDrus/Lora_other",
+      "repo_type": "dataset",
+      "filename": "Detailed_nipples_xl.safetensors",
+      "destination": "models/loras/Detailed_nipples_xl.safetensors",
+      "sha256": "baa378f5766de8fa3e5f7c845e22127e7e5e9e363d57153f15f1a0c85c96dbdf",
+      "optional": true
+    },
+    {
+      "type": "hf_file",
+      "group": "LoRAs",
+      "label": "Pussy Lily v5 XL",
+      "repo_id": "Chaewon1/SDXL",
+      "filename": "Pussy_Lily_v5_XL.safetensors",
+      "destination": "models/loras/Pussy_Lily_v5_XL.safetensors",
+      "sha256": "545847800581e98bec0e1e8a98e6b6d0d778585b7076d1b7ad381ec61e756427",
+      "optional": true
+    },
+    {
+      "type": "hf_file",
+      "group": "LoRAs",
+      "label": "RealSkin XXL",
+      "repo_id": "ench100/bodyandface",
+      "filename": "RealSkin_xxXL_v1.safetensors",
+      "destination": "models/loras/RealSkin_xxXL_v1.safetensors",
+      "aliases": [
+        "models/loras/SDXL/RealSkin_xxXL_v1.safetensors"
+      ],
+      "sha256": "229fd1d9a157dc9ad2438a860790bec8019abbc822b7fd788dddf66ef701d3db",
+      "optional": true,
+      "revision": "76bc29e4be131f440c955c69790fb4f5a5578024"
+    },
+    {
+      "type": "hf_file",
+      "group": "LoRAs",
+      "label": "Realism Engine Krea2 v2",
+      "repo_id": "RazzzHF/realism_engine_krea2",
+      "filename": "realism_engine_krea2_v2.safetensors",
+      "destination": "models/loras/realism_engine_krea2_v2.safetensors",
+      "sha256": "1815c6ac01216ad62f8dd17edab7c1fd31edf16c1b11434317123bae60e33257",
+      "optional": true
+    },
+    {
+      "type": "hf_file",
+      "group": "LoRAs",
+      "label": "Krea2 TextFusion Refusal Reduction",
+      "repo_id": "Quiho/Krea2_TextFusion_Refusal-Reduction_LoRA_v1.0_lora",
+      "filename": "Krea2_TextFusion_Refusal_Reduction.safetensors",
+      "destination": "models/loras/Krea2_TextFusion_Refusal_Reduction.safetensors",
+      "sha256": "84ec722ddab93f6489c5315bca25de5dd1a7b7ec5045a3c4ce2f97f62e54e8e6",
+      "optional": true
+    },
+    {
+      "type": "hf_file",
+      "group": "LoRAs",
+      "label": "MysticXXX KREA2 v1",
+      "repo_id": "Kutches/Kr3a",
+      "filename": "MysticXXX_KREA2_v1.safetensors",
+      "destination": "models/loras/MysticXXX_KREA2_v1.safetensors",
+      "sha256": "32bfa4362bcd9294e9b3515cc9f5f7013ac40463b1a9762625ccfb6f3a387580",
+      "optional": true
+    },
+    {
+      "type": "hf_file",
+      "group": "LoRAs",
+      "label": "MysticXXX KREA2 v2",
+      "repo_id": "Kutches/Kr3a",
+      "filename": "MysticXXX_KREA2_v2.safetensors",
+      "destination": "models/loras/MysticXXX_KREA2_v2.safetensors",
+      "sha256": "504378343980b494d8774b7f13461f8543d9c05a6f3ebc10d0356a4b361d26d4",
+      "optional": true
+    },
+    {
+      "type": "hf_file",
+      "group": "LoRAs",
+      "label": "MysticXXX KREA2 v3",
+      "repo_id": "Kutches/Kr3a",
+      "filename": "MysticXXX_KREA2_v3.safetensors",
+      "destination": "models/loras/MysticXXX_KREA2_v3.safetensors",
+      "sha256": "3437fb03a86c0a3be180b3da67f6a042a13d928d79d46b8835c3d04be6ec4382",
+      "optional": true
+    },
+    {
+      "type": "hf_file",
+      "group": "LoRAs",
+      "label": "Krea2 filter bypass",
+      "repo_id": "Kutches/Kr3a",
+      "filename": "krea2filterbypass.safetensors",
+      "destination": "models/loras/krea2filterbypass.safetensors",
+      "sha256": "ac6114d7112ae2397eb26b9e6e9623aad059d346fc285ea050ffb042c7c6748e",
+      "optional": true
+    }
+  ],
+  "nodes": [
+    {
+      "label": "ComfyUI Impact Pack",
+      "repo": "https://github.com/ltdrdata/ComfyUI-Impact-Pack.git",
+      "folder": "comfyui-impact-pack",
+      "revision": "6e3d07277bfc0817150c8daa2e3b6fc3595c9745",
+      "post_install": [
+        "install.py"
+      ]
+    },
+    {
+      "label": "ComfyUI Impact Subpack",
+      "repo": "https://github.com/ltdrdata/ComfyUI-Impact-Subpack.git",
+      "folder": "ComfyUI-Impact-Subpack",
+      "revision": "50c7b71a6a224734cc9b21963c6d1926816a97f1"
+    },
+    {
+      "label": "KJNodes",
+      "repo": "https://github.com/kijai/ComfyUI-KJNodes.git",
+      "folder": "ComfyUI-KJNodes"
+    },
+    {
+      "label": "rgthree-comfy",
+      "repo": "https://github.com/rgthree/rgthree-comfy.git",
+      "folder": "rgthree-comfy",
+      "revision": "738105af5fb14e96fbecaf406dc356e284797e8c"
+    },
+    {
+      "label": "Perturbed Attention",
+      "repo": "https://github.com/pamparamm/sd-perturbed-attention.git",
+      "folder": "sd-perturbed-attention",
+      "revision": "2be8d83fa44dc0f28baf7be8122e57ed5d7165c3"
+    },
+    {
+      "label": "Workflow Encrypt",
+      "repo": "https://github.com/jtydhr88/ComfyUI-Workflow-Encrypt.git",
+      "folder": "ComfyUI-Workflow-Encrypt",
+      "revision": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36"
+    },
+    {
+      "label": "CRT Nodes (Fancy Timer)",
+      "repo": "https://github.com/PGCRT/CRT-Nodes.git",
+      "folder": "CRT-Nodes"
+    }
+  ],
+  "gpu": {
+    "suggested_min_vram_gb": 24,
+    "recommended_vram_gb": 32,
+    "recommended": [
+      "RTX 5090"
+    ],
+    "alternatives": [
+      "RTX 4090",
+      "RTX 3090",
+      "A40",
+      "RTX A6000",
+      "RTX 6000 Ada",
+      "L40S"
+    ],
+    "note": "24 GB is the practical floor for this FP8 setup; 32 GB gives more headroom."
+  }
+}

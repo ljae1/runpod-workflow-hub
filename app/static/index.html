@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Workflow Hub</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">WORKFLOW HUB</div>
+        <h1>Select your setup</h1>
+        <p>One-click models, LoRAs and custom nodes.</p>
+        <div class="gpu-summary" id="gpuSummary">Detecting GPU…</div>
+      </div>
+      <div class="service-pills" id="servicePills"></div>
+    </header>
+
+    <main>
+      <section class="panel workflows-panel">
+        <div class="panel-head">
+          <h2>Setups</h2>
+          <span class="muted" id="packCount">Loading…</span>
+        </div>
+        <div class="install-lock-note" id="installLockNote">Only one setup or LoRA download can run at a time.</div>
+        <div class="workflow-grid" id="packGrid"></div>
+      </section>
+
+      <section class="panel tools-panel">
+        <div class="panel-head"><h2>Tools</h2></div>
+        <div class="tool-row">
+          <button class="button secondary" id="openComfy">Open ComfyUI <span>↗</span></button>
+          <button class="button secondary" id="openJupyter">Open Jupyter <span>↗</span></button>
+          <button class="button secondary" id="customLoraBtn">LoRA Downloader</button>
+          <button class="button ghost" id="refreshBtn">Refresh</button>
+        </div>
+      </section>
+
+      <section class="panel progress-panel hidden" id="progressPanel">
+        <div class="progress-top">
+          <div>
+            <div class="eyebrow blue" id="progressPhase">DOWNLOADING</div>
+            <h2 id="progressTitle">Setup</h2>
+          </div>
+          <div class="percent" id="percent">0%</div>
+        </div>
+        <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+        <div class="progress-meta">
+          <div>
+            <strong id="currentItem">Preparing…</strong>
+            <span id="jobMessage"></span>
+          </div>
+          <div class="right-meta" id="rightMeta"></div>
+        </div>
+        <div class="warning hidden" id="warningBox"></div>
+        <div class="progress-actions">
+          <button class="button ghost" id="logsBtn">Logs</button>
+          <button class="button danger" id="cancelBtn">Cancel</button>
+        </div>
+        <pre class="logs hidden" id="logs"></pre>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="loraDialog">
+    <form id="loraForm" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">LORA DOWNLOADER</div>
+          <h2>Hugging Face</h2>
+        </div>
+        <button type="button" class="icon-button" id="closeDialog">×</button>
+      </div>
+      <label>
+        Repository
+        <input id="repoId" required placeholder="username/repository" />
+      </label>
+      <label>
+        Filename <span class="muted">optional</span>
+        <input id="filename" placeholder="model.safetensors" />
+      </label>
+      <details class="advanced-options">
+        <summary>Advanced</summary>
+        <div class="two-col">
+          <label>
+            Revision
+            <input id="revision" value="main" />
+          </label>
+          <label>
+            Repository type
+            <select id="repoType"><option value="model">Model</option><option value="dataset">Dataset</option></select>
+          </label>
+        </div>
+      </details>
+      <button class="button primary wide" type="submit">Download</button>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+:root {
+  color-scheme: dark;
+  --bg: #080b11;
+  --panel: #0d1119;
+  --panel-2: #111722;
+  --border: #222a37;
+  --border-strong: #33415c;
+  --text: #f6f7fb;
+  --muted: #8590a6;
+  --muted-2: #667086;
+  --blue: #5276ff;
+  --blue-2: #6f8cff;
+  --green: #58d39b;
+  --red: #ff667a;
+  --shadow: 0 22px 70px rgba(0,0,0,.32);
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(800px 420px at 12% -10%, rgba(82,118,255,.13), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.page-shell { width: min(1160px, calc(100% - 42px)); margin: 0 auto; padding: 52px 0 70px; }
+.hero { display: flex; justify-content: space-between; gap: 28px; align-items: flex-end; margin-bottom: 30px; }
+.hero h1 { font-size: clamp(38px, 5.2vw, 64px); line-height: .98; letter-spacing: -.045em; margin: 8px 0 14px; }
+.hero p, .panel-head p, dialog p { color: var(--muted); margin: 0; line-height: 1.55; }
+.eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .15em; color: #aab3c6; }
+.eyebrow.blue { color: var(--blue-2); }
+.service-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.pill { border: 1px solid var(--border); background: rgba(255,255,255,.02); border-radius: 999px; padding: 8px 11px; color: var(--muted); font-size: 12px; }
+.pill.on::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 999px; margin-right: 7px; background: var(--green); box-shadow: 0 0 12px rgba(88,211,155,.55); }
+.pill.off::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 999px; margin-right: 7px; background: var(--red); }
+.panel { border: 1px solid var(--border); background: rgba(13,17,25,.9); border-radius: 16px; box-shadow: var(--shadow); padding: 22px; margin-top: 16px; backdrop-filter: blur(8px); }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 19px; }
+.panel-head h2, .progress-top h2, dialog h2 { margin: 0 0 6px; font-size: 16px; letter-spacing: -.015em; }
+.panel-head p { font-size: 13px; }
+.muted { color: var(--muted); font-size: 12px; }
+.workflow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.workflow-card { position: relative; min-height: 200px; border-radius: 13px; border: 1px solid var(--border); background: var(--panel-2); padding: 18px; display: flex; flex-direction: column; transition: .18s ease; overflow: hidden; }
+.workflow-card:hover { transform: translateY(-2px); border-color: #364158; }
+.workflow-card.selected { border-color: var(--blue); box-shadow: inset 0 0 0 1px rgba(82,118,255,.22), 0 14px 34px rgba(0,0,0,.2); }
+.card-number { font-size: 10px; font-weight: 800; letter-spacing: .13em; color: #667085; }
+.status-badge { position: absolute; top: 16px; right: 16px; border: 1px solid var(--border-strong); border-radius: 7px; padding: 5px 8px; font-size: 9px; font-weight: 900; letter-spacing: .14em; color: #a7b0c3; }
+.status-badge.installed { color: var(--green); border-color: rgba(88,211,155,.35); background: rgba(88,211,155,.05); }
+.status-badge.partial { color: #ffca6a; border-color: rgba(255,202,106,.35); }
+.card-body { margin-top: 27px; }
+.card-body h3 { margin: 0 0 7px; font-size: 17px; letter-spacing: -.02em; }
+.card-body p { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0; min-height: 54px; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; }
+.size { color: #a8b0c0; font-size: 11px; font-weight: 700; }
+.button { border-radius: 9px; border: 1px solid var(--border); padding: 10px 13px; color: var(--text); background: #151b26; font-weight: 700; font-size: 12px; transition: .15s ease; }
+.button:hover { transform: translateY(-1px); border-color: #3b4760; background: #1a2230; }
+.button.primary { border-color: #5476ff; background: #5276ff; box-shadow: 0 8px 22px rgba(82,118,255,.18); }
+.button.primary:hover { background: #6483ff; }
+.button.secondary { background: #121824; }
+.button.ghost { background: transparent; color: #abb4c8; }
+.button.danger { background: transparent; color: #ff8594; border-color: rgba(255,102,122,.25); }
+.button.wide { width: 100%; margin-top: 6px; }
+.tool-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.progress-panel { padding: 24px; }
+.progress-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.progress-top h2 { font-size: 20px; margin-top: 5px; }
+.percent { font-size: 48px; font-weight: 800; letter-spacing: -.05em; }
+.bar { height: 7px; border-radius: 100px; background: #202632; overflow: hidden; margin: 17px 0 10px; }
+.bar-fill { height: 100%; width: 0%; border-radius: inherit; background: linear-gradient(90deg, #4b6fff, #7190ff); transition: width .22s ease; }
+.progress-meta { display: flex; justify-content: space-between; gap: 18px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.progress-meta strong { display: block; color: #c8d0df; font-weight: 700; }
+.progress-meta span { display: block; }
+.right-meta { text-align: right; white-space: nowrap; }
+.progress-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 16px; }
+.warning { margin-top: 15px; border: 1px solid rgba(255,202,106,.25); background: rgba(255,202,106,.06); color: #f3c978; border-radius: 9px; padding: 11px 13px; font-size: 12px; line-height: 1.5; }
+.logs { max-height: 320px; overflow: auto; padding: 15px; border-radius: 10px; background: #07090e; border: 1px solid #1c2330; color: #9ca8bd; font: 11px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 14px 0 0; white-space: pre-wrap; }
+.hidden { display: none !important; }
+dialog { width: min(610px, calc(100% - 32px)); border: 1px solid var(--border); border-radius: 16px; color: var(--text); background: #0d121b; padding: 0; box-shadow: 0 30px 100px rgba(0,0,0,.6); }
+dialog::backdrop { background: rgba(2,5,10,.72); backdrop-filter: blur(4px); }
+dialog form { padding: 24px; }
+.dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.dialog-head h2 { font-size: 24px; margin: 5px 0 7px; }
+.icon-button { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border); background: #131a25; color: var(--muted); font-size: 23px; line-height: 1; }
+label { display: block; color: #cbd2df; font-size: 12px; font-weight: 700; margin-bottom: 15px; }
+input, select { width: 100%; margin-top: 7px; border: 1px solid var(--border); border-radius: 9px; background: #080c13; color: var(--text); padding: 12px 12px; outline: none; }
+input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(82,118,255,.11); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.destination { color: var(--muted); font-size: 11px; margin: 2px 0 17px; }
+.destination code { color: #bcc5d6; }
+@media (max-width: 860px) { .workflow-grid { grid-template-columns: 1fr 1fr; } .hero { align-items: flex-start; flex-direction: column; } .service-pills { justify-content: flex-start; } }
+@media (max-width: 580px) { .page-shell { width: min(100% - 24px, 1160px); padding-top: 30px; } .workflow-grid { grid-template-columns: 1fr; } .progress-meta { flex-direction: column; } .right-meta { text-align: left; } .two-col { grid-template-columns: 1fr; } .percent { font-size: 38px; } }
+.button:disabled { cursor: not-allowed; opacity: .42; transform: none !important; }
+.pill.pending::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 999px; margin-right: 7px; background: #ffca6a; box-shadow: 0 0 12px rgba(255,202,106,.35); }
+.status-badge.starting { color: #ffca6a; border-color: rgba(255,202,106,.35); }
+.startup-card { grid-column: 1 / -1; border: 1px solid var(--border); border-radius: 13px; min-height: 130px; display: grid; place-items: center; color: var(--muted); background: var(--panel-2); font-size: 13px; }
+
+.advanced-options {
+  margin: 2px 0 14px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.advanced-options summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+  user-select: none;
+}
+.advanced-options[open] summary { margin-bottom: 12px; }
+
+/* V5.8 setup locking + GPU guidance */
+.gpu-summary { margin-top: 10px; color: #9ba7bd; font-size: 12px; font-weight: 700; }
+.install-lock-note { margin: -4px 0 14px; padding: 10px 12px; border: 1px solid rgba(82,118,255,.16); border-radius: 9px; background: rgba(82,118,255,.045); color: #8f9bb0; font-size: 11px; line-height: 1.45; }
+.install-lock-note.busy { border-color: rgba(255,202,106,.28); background: rgba(255,202,106,.06); color: #f3c978; }
+.gpu-block { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.065); }
+.gpu-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; color: #717d94; font-size: 9px; letter-spacing: .12em; font-weight: 900; text-transform: uppercase; }
+.gpu-head strong { color: #aeb8ca; font-size: 10px; letter-spacing: 0; text-transform: none; text-align: right; }
+.gpu-picks { margin-top: 6px; color: #c1c9d8; font-size: 10px; line-height: 1.4; }
+.gpu-fit { margin-top: 7px; display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--border); padding: 4px 7px; font-size: 9px; font-weight: 800; }
+.gpu-fit.good { color: var(--green); border-color: rgba(88,211,155,.28); background: rgba(88,211,155,.045); }
+.gpu-fit.caution { color: #ffca6a; border-color: rgba(255,202,106,.28); background: rgba(255,202,106,.045); }
+.gpu-fit.bad { color: #ff8594; border-color: rgba(255,102,122,.28); background: rgba(255,102,122,.045); }
+.gpu-fit.neutral { color: #9aa5b8; }
+.status-badge.installing { color: #83a0ff; border-color: rgba(82,118,255,.42); background: rgba(82,118,255,.07); }
+.workflow-card { min-height: 260px; }
+
+.gpu-alts {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted, #9ba4b5);
+}
